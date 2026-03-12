@@ -1,0 +1,162 @@
+.cm-wrapper {
+  display: block;
+}
+
+.cm-wrapper h2 {
+  color: var(--color-primary);
+  margin-top: 0;
+  font-size: 1.9rem;
+  margin-bottom: 24px;
+}
+
+.cm-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  background: var(--color-primary-light);
+  padding: 16px;
+  border-radius: var(--border-radius);
+}
+
+.cm-form input {
+  padding: 10px 14px;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  min-width: 240px;
+  font-size: 1rem;
+  background: white;
+}
+
+.cm-form input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(167, 139, 202, 0.15);
+}
+
+.cm-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cm-item {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.cm-item:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateX(4px);
+}
+
+.cm-item strong {
+  color: var(--color-secondary);
+  font-size: 1.1rem;
+}
+
+.cm-actions button {
+  margin-left: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.cm-actions button:first-child {
+  background: var(--color-primary);
+  color: white;
+}
+
+.cm-actions button:last-child {
+  background: var(--color-error);
+  color: white;
+}
+
+/* Modal & Form Styles extracted from JSX */
+.cm-btn-add {
+  margin-bottom: 20px;
+}
+
+.cm-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.cm-modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 600px;
+  max-width: 90%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.cm-modal-title {
+  margin-top: 0;
+}
+
+.cm-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cm-form-row {
+  display: flex;
+  align-items: center;
+}
+
+.cm-form-row.align-start {
+  align-items: flex-start;
+}
+
+.cm-label {
+  width: 100px;
+  font-weight: bold;
+}
+
+.cm-label.mt {
+  margin-top: 8px;
+}
+
+.cm-required {
+  color: red;
+}
+
+.cm-input,
+.cm-textarea {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.cm-textarea {
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.cm-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  justify-content: flex-end;
+}
