@@ -1,65 +1,83 @@
-E-Commerce Project — Quick Overview
+> **Note:** This project is a group assignment developed as part of a college course.
 
-A compact MERN-style e-commerce demo with admin panel and auth.
+# E-Commerce MERN Project
 
-Tech stack:
+A full-stack e-commerce demo project built using the MERN stack (MongoDB, Express, React, Node.js). It includes a client-side storefront, a backend API, and an admin panel for store management.
 
-Backend: Node.js, Express, MongoDB (Mongoose)
+## Features
 
-Auth: JWT (jsonwebtoken)
+- **User Authentication**: Secure registration and login using JSON Web Tokens (JWT).
+- **Product Catalog**: Browse, search, and filter products.
+- **Shopping Cart**: Add/remove items and manage quantities.
+- **Admin Panel**: Protected area for administrators.
+    - **Product Management**: CRUD operations for products.
+    - **Category Management**: CRUD operations for product categories.
+    - **User Management**: View and manage user accounts.
+- **Role-Based Access Control**: Clear separation between regular users and administrators.
 
-Frontend: React (Vite, React Router)
+## Tech Stack
 
-HTTP client: Axios
+- **Backend**: Node.js, Express.js
+- **Database**: MongoDB with Mongoose
+- **Frontend**: React (with Vite)
+- **Routing**: React Router
+- **Authentication**: JSON Web Tokens (JWT)
+- **HTTP Client**: Axios
+- **Concurrent Execution**: `concurrently` to run frontend and backend simultaneously.
 
-npm run dev
+## Getting Started
 
-Backend: http://localhost:5000
-Frontend: http://localhost:5173
+Follow these instructions to run the project on your local machine.
 
-Important env variables
+### Prerequisites
 
-backend: .env keys
+- Node.js (v18 or newer recommended)
+- npm
+- MongoDB: Local instance or cloud-based (e.g., MongoDB Atlas).
 
-MONGO_URI (default: mongodb://localhost:27017/ecommerce)
+### Installation & Setup
 
-JWT_SECRET (default used: 'secret_key')
+1.  **Clone the repository:**
+    ```bash
+    git clone <your-repository-url>
+    cd ecommerce-main
+    ```
 
-PORT (default: 5000)
+2.  **Install all dependencies:**
+    This command will install dependencies for the root, backend, and frontend projects.
+    ```bash
+    npm install
+    ```
 
-frontend:
+3.  **Configure environment variables:**
+    You need to create two `.env` files.
 
-VITE_API_BASE_URL (default: http://localhost:5000/api)
+    -   **Backend (`backend/.env`):**
+        ```env
+        # Your MongoDB connection string
+        MONGO_URI=mongodb://localhost:27017/ecommerce
 
-Admin protection (key places)
+        # A strong secret string for signing JWTs
+        JWT_SECRET=your_super_secret_key_here
 
-Backend: backend/middleware/auth.js
-authMiddleware verifies JWT and sets req.user.
-adminMiddleware checks req.user.role === 'admin' and returns 403 if not.
+        # Port for the backend server
+        PORT=5000
+        ```
 
-Admin routes use both middlewares (e.g., backend/routes/adminRoutes.js, productRoutes, categoryRoutes).
+    -   **Frontend (`frontend/.env`):**
+        ```env
+        # Base URL for the backend API
+        VITE_API_BASE_URL=http://localhost:5000/api
+        ```
 
-Frontend: frontend/src/components/AdminRoute.jsx — protects /admin/* routes by fetching /auth/profile and allowing access only when role === 'admin'.
+4.  **Run the application:**
+    This command starts both the backend and frontend servers in development mode.
+    ```bash
+    npm run dev
+    ```
+    -   Backend will be available at `http://localhost:5000`
+    -   Frontend will be available at `http://localhost:5173`
 
-UI: frontend/src/components/Navbar.jsx only shows the Admin link when user.role === 'admin'.
+## Project Data
 
-Note: frontend checks are for UX only — always rely on backend middleware for real security.
-
-Data & seeds
-
-Example JSON data: ecommerce/*.json (users, products, categories, carts) — useful for seeding or data reference.
-
-Short map
-
-Backend
-
-server entry: backend/server.js
-auth logic: backend/controllers/authController.js
-admin/user actions: backend/controllers/userController.js
-auth middleware: backend/middleware/auth.js
-
-Frontend
-
-routing: frontend/src/App.jsx, frontend/src/pages/AdminPage.jsx
-admin guard: frontend/src/components/AdminRoute.jsx
-api: frontend/src/api/* (authApi, adminApi, axiosConfig)
+The `ecommerce/*.json` files contain sample data for users, products, and categories, which can be used for reference or seeding the database.
