@@ -2,6 +2,10 @@
 
 # E-Commerce MERN Project
 
+> **Live Frontend Demo:** [https://Dani4-dev.github.io/ecommerce-main](https://Dani4-dev.github.io/ecommerce-main)
+>
+> **Note:** This is a **frontend-only** deployment. Backend features like user authentication and cart functionality are not available in this demo.
+
 A full-stack e-commerce demo project built using the MERN stack (MongoDB, Express, React, Node.js). It includes a client-side storefront, a backend API, and an admin panel for store management.
 
 ## Features
