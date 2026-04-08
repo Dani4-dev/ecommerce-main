@@ -28,32 +28,69 @@ const Products = () => {
     const [maxPrice, setMaxPrice] = useState('');
     const [minRating, setMinRating] = useState(0);
 
+    // Вспомогательная функция для нормализации данных из MongoDB JSON
+    const normalize = (data) => {
+        if (!Array.isArray(data)) return [];
+        return data.map(item => ({
+            ...item,
+            _id: item._id?.$oid || item._id,
+            category: item.category?._id?.$oid 
+                ? { ...item.category, _id: item.category._id.$oid } 
+                : (item.category?.$oid || item.category)
+        }));
+    };
+
     // Fetch products and categories on component mount
     useEffect(() => {
         const fetch = async () => {
             try {
-                const data = await getProducts();
-                setProducts(data);
-            } catch (err) {
-                setError(err.message || 'Error fetching products');
-                // fetch categories for filter
-                try {
-                    const cats = await getCategories();
-                    // Sort categories alphabetically
-                    const list = (cats.data || []).slice().sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-                    setCategories(list);
-                } catch (err) {
-                    console.warn('Failed fetching categories', err);
-                }
-            }
+                let productData, categoryData;
+                const baseUrl = import.meta.env.BASE_URL || '/';
 
-            try {
-                const cats = await getCategories();
-                // Sort categories alphabetically
-                const list = (cats.data || []).slice().sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-                setCategories(list);
+                // Вспомогательная функция для безопасного fetch
+                const safeFetch = async (url) => {
+                    const res = await window.fetch(url);
+                    if (!res.ok) throw new Error(`HTTP error! status: ${res.status} on ${url}`);
+                    const contentType = res.headers.get("content-type");
+                    if (!contentType || !contentType.includes("application/json")) {
+                        throw new Error(`Expected JSON from ${url} but got ${contentType}. Проверьте, что файл существует в public/data/`);
+                    }
+                    return res.json();
+                };
+
+                if (import.meta.env.PROD) {
+                    // Режим GitHub Pages: читаем статические файлы
+                    const [pJson, cJson] = await Promise.all([
+                        safeFetch(`${baseUrl}data/ecommerce.products.json`),
+                        safeFetch(`${baseUrl}data/ecommerce.categories.json`)
+                    ]);
+                    productData = normalize(pJson);
+                    categoryData = normalize(cJson);
+                } else {
+                    // Локальный режим: работаем через бэкенд
+                    try {
+                        productData = await getProducts();
+                        const cats = await getCategories();
+                        categoryData = cats.data || cats;
+                    } catch (e) {
+                        console.warn("Backend not found, falling back to static JSON");
+                        const [pJson, cJson] = await Promise.all([
+                            safeFetch(`${baseUrl}data/ecommerce.products.json`),
+                            safeFetch(`${baseUrl}data/ecommerce.categories.json`)
+                        ]);
+                        productData = normalize(pJson);
+                        categoryData = normalize(cJson);
+                    }
+                }
+
+                setProducts(productData);
+                const sortedCats = (categoryData || []).slice()
+                    .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+                setCategories(sortedCats);
+
             } catch (err) {
-                console.warn('Failed fetching categories', err);
+                setError(err.message || 'Error fetching data');
+                console.error(err);
             } finally {
                 setLoading(false);
             }

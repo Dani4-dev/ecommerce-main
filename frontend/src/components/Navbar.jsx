@@ -87,7 +87,20 @@ const Navbar = () => {
   };
 
   return (
-    <nav ref={navRef}>
+    <>
+      <div style={{
+        backgroundColor: '#ffc107',
+        color: '#000',
+        textAlign: 'center',
+        padding: '10px 5px',
+        fontSize: '14px',
+        fontWeight: '600',
+        borderBottom: '1px solid #e0a800'
+      }}>
+        Attention! This is a demonstration project for portfolio purposes. This website is not a real online store.<br />
+        注意：本サイトはポートフォリオ用のデモプロジェクトです。実際のオンラインショップではありません。
+      </div>
+      <nav ref={navRef}>
       <div className="nav-left">
         <Link to="/" className="logo-link" onClick={() => setMenuOpen(false)}>
           <img src={logo} alt="Store Logo" className="nav-logo" />
@@ -140,6 +153,7 @@ const Navbar = () => {
         )}
       </div>
     </nav>
+    </>
   );
 };
 

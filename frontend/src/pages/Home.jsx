@@ -185,11 +185,51 @@ const Home = () => {
     }
   };
 
+  // Вспомогательная функция для нормализации данных из MongoDB JSON
+  const normalize = (data) => {
+    if (!Array.isArray(data)) return [];
+    return data.map(item => ({
+      ...item,
+      _id: item._id?.$oid || item._id,
+      category: item.category?._id?.$oid 
+        ? { ...item.category, _id: item.category._id.$oid } 
+        : (item.category?.$oid || item.category)
+    }));
+  };
+
   // Load data for Home page sections (Popular & New Arrivals)
   useEffect(() => {
     const fetchHomeData = async () => {
       try {
-        const products = await getProducts();
+        let products;
+        const baseUrl = import.meta.env.BASE_URL || '/';
+
+        // Вспомогательная функция для безопасного fetch статических JSON
+        const safeFetch = async (url) => {
+          const res = await window.fetch(url);
+          if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+          const contentType = res.headers.get("content-type");
+          if (!contentType || !contentType.includes("application/json")) {
+            throw new Error(`Expected JSON but got ${contentType}`);
+          }
+          return res.json();
+        };
+
+        if (import.meta.env.PROD) {
+          // Режим GitHub Pages
+          const pJson = await safeFetch(`${baseUrl}data/ecommerce.products.json`);
+          products = normalize(pJson);
+        } else {
+          // Локальный режим с попыткой фолбека на статику
+          try {
+            products = await getProducts();
+          } catch (e) {
+            console.warn("Backend not found on Home, falling back to static JSON");
+            const pJson = await safeFetch(`${baseUrl}data/ecommerce.products.json`);
+            products = normalize(pJson);
+          }
+        }
+
         if (products && Array.isArray(products)) {
           // 1. Popular (Carousel) — exclude out-of-stock items
           const topSelling = products.filter(p => p.topSelling && ((p.stock ?? 0) > 0));
@@ -198,7 +238,9 @@ const Home = () => {
           // 2. New Arrivals (Top 5 by update date) — exclude out-of-stock items
           const available = products.filter(p => (p.stock ?? 0) > 0);
           const sortedByDate = [...available].sort((a, b) => {
-            return new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0);
+            const dateA = new Date(a.updatedAt?.$date || a.updatedAt || 0);
+            const dateB = new Date(b.updatedAt?.$date || b.updatedAt || 0);
+            return dateB - dateA;
           });
           setNewArrivals(sortedByDate.slice(0, 5));
         }
